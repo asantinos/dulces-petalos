@@ -107,3 +107,5 @@ src/
 - `npm run dev`
 - `npm run build`
 - `npm run lint`
+- `npm run format`: formatea el código con Prettier.
+- `npm run format:check`: comprueba el formato sin cambiar nada (lo usa el CI).
