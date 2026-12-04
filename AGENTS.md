@@ -108,8 +108,16 @@ src/
 - `npm run dev`
 - `npm run build`
 - `npm run lint`
+- `npm run typecheck`: comprueba los tipos de TypeScript (lo usa el CI).
 - `npm run format`: formatea el código con Prettier.
 - `npm run format:check`: comprueba el formato sin cambiar nada (lo usa el CI).
 - `npm run test`: ejecuta los tests una vez (lo usa el CI).
 - `npm run test:watch`: ejecuta los tests en modo watch.
 - `npm run test:e2e`: ejecuta los tests end-to-end con Playwright (compila y arranca la app si no está en marcha).
+
+## Variables de entorno
+
+Copia `.env.example` a `.env.local` y rellena los valores.
+
+- `API_BASE_URL`: URL base de la API. Solo se usa en el servidor, por eso no lleva el prefijo `NEXT_PUBLIC_`.
+- `NODE_TLS_REJECT_UNAUTHORIZED=0`: **temporal**. El certificado HTTPS de la API caducó el 2 de abril de 2026 y esta variable desactiva la verificación de certificados en todas las conexiones HTTPS del servidor. Hay que definirla también en el CI y en Vercel, y quitarla en cuanto se renueve el certificado.
