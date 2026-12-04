@@ -109,3 +109,5 @@ src/
 - `npm run lint`
 - `npm run format`: formatea el código con Prettier.
 - `npm run format:check`: comprueba el formato sin cambiar nada (lo usa el CI).
+- `npm run test`: ejecuta los tests una vez (lo usa el CI).
+- `npm run test:watch`: ejecuta los tests en modo watch.

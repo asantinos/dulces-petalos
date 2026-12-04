@@ -13,7 +13,7 @@ Orden de trabajo del proyecto. El alcance y las reglas están en [AGENTS.md](../
 - [x] 4. Logo, favicon y fuente Nunito
 - [x] 5. Alcance, reglas y plan
 - [x] 6. Prettier
-- [ ] 7. Vitest y Testing Library
+- [x] 7. Vitest y Testing Library
 - [ ] 8. Playwright
 - [ ] 9. Scripts, imágenes remotas y variables de entorno
 - [ ] 10. CI con GitHub Actions
