@@ -115,6 +115,10 @@ src/
 - `npm run test:watch`: ejecuta los tests en modo watch.
 - `npm run test:e2e`: ejecuta los tests end-to-end con Playwright (compila y arranca la app si no está en marcha).
 
+## CI
+
+`.github/workflows/ci.yml` se ejecuta en cada push a `main` y en cada pull request: lint, format:check, typecheck, test y build.
+
 ## Variables de entorno
 
 Copia `.env.example` a `.env.local` y rellena los valores.
