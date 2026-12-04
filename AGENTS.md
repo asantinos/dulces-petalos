@@ -87,6 +87,7 @@ src/
 ### Tests
 
 - Los tests van al lado del archivo que prueban.
+- Los tests end-to-end van en `e2e/`, con nombres `*.spec.ts`.
 - En la lógica, primero el test.
 
 ### Forma de trabajo
@@ -99,7 +100,7 @@ src/
 - Añadir dependencias sin preguntarme.
 - Hacer fetch desde componentes.
 - Implementar funcionalidades fuera del alcance.
-- Hacer commits: los hago yo.
+- Hacer commits: solo haces commits cuando te lo pido.
 - Hacer cambios grandes sin explicarme antes el plan.
 
 ## Comandos
@@ -111,3 +112,4 @@ src/
 - `npm run format:check`: comprueba el formato sin cambiar nada (lo usa el CI).
 - `npm run test`: ejecuta los tests una vez (lo usa el CI).
 - `npm run test:watch`: ejecuta los tests en modo watch.
+- `npm run test:e2e`: ejecuta los tests end-to-end con Playwright (compila y arranca la app si no está en marcha).
