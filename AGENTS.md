@@ -22,6 +22,8 @@ Catálogo web de la floristería Dulces Pétalos en Next.js: un listado de produ
 
 Plan de trabajo: [docs/plan.md](docs/plan.md)
 
+Producción (Vercel): https://dulces-petalos-asantinos.vercel.app/
+
 ## Alcance
 
 ### API
