@@ -126,4 +126,5 @@ src/
 Copia `.env.example` a `.env.local` y rellena los valores.
 
 - `API_BASE_URL`: URL base de la API. Solo se usa en el servidor, por eso no lleva el prefijo `NEXT_PUBLIC_`.
-- `NODE_TLS_REJECT_UNAUTHORIZED=0`: **temporal**. El certificado HTTPS de la API caducó el 2 de abril de 2026 y esta variable desactiva la verificación de certificados en todas las conexiones HTTPS del servidor. Hay que definirla también en el CI y en Vercel, y quitarla en cuanto se renueve el certificado.
+- `NODE_TLS_REJECT_UNAUTHORIZED=0`: **temporal**. El certificado HTTPS de la API caducó el 2 de abril de 2026 y esta variable desactiva la verificación de certificados en todas las conexiones HTTPS del servidor. Está definida en `.env.local` y en el CI, y hay que quitarla en cuanto se renueve el certificado.
+  - En Vercel está quitada: la optimización de imágenes funciona sin ella. En el paso 14, cuando el servidor empiece a llamar a la API, hay que comprobar si esas llamadas fallan en Vercel y, si fallan, volver a definirla.

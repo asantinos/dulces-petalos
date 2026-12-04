@@ -18,7 +18,7 @@ Orden de trabajo del proyecto. El alcance y las reglas están en [AGENTS.md](../
 - [x] 9. Scripts, imágenes remotas y variables de entorno
 - [x] 10. CI con GitHub Actions
 - [x] 11. Despliegue en Vercel
-- [ ] 12. Tokens del diseño en `tokens.css`
+- [x] 12. Tokens del diseño en `tokens.css`
 
 ## Dominio y datos (con TDD)
 

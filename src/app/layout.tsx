@@ -1,9 +1,15 @@
 import type { Metadata } from 'next';
-import { Nunito } from 'next/font/google';
-import './globals.css';
+import { DM_Sans, Nunito } from 'next/font/google';
+import '@/shared/styles/tokens.css';
+import '@/shared/styles/globals.css';
 
 const nunito = Nunito({
   variable: '--font-nunito',
+  subsets: ['latin'],
+});
+
+const dmSans = DM_Sans({
+  variable: '--font-dm-sans',
   subsets: ['latin'],
 });
 
@@ -17,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="es" className={nunito.variable}>
+    <html lang="es" className={`${nunito.variable} ${dmSans.variable}`}>
       <body>{children}</body>
     </html>
   );

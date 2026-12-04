@@ -1,0 +1,101 @@
+/*
+ * Design tokens from the Figma file (Foundations page).
+ * First the primitives, with the Figma names; then the semantic tokens the app uses.
+ *
+ * Breakpoint: 48rem (768px), mobile-first. Custom properties don't work inside
+ * media queries, so write it as a literal: @media (width >= 48rem).
+ */
+:root {
+  /* ---------- Primitives ---------- */
+
+  /* Colors: Neutral */
+  --color-neutral-100: #ffffff;
+  --color-neutral-200: #f9f9f9;
+  --color-neutral-300: #d2d2d2;
+  --color-neutral-400: #bbbbbb;
+  --color-neutral-500: #a4a4a4;
+  --color-neutral-600: #8e8e8e;
+  --color-neutral-700: #777777;
+  --color-neutral-800: #606060;
+  --color-neutral-900: #4a4a4a;
+  --color-neutral-1000: #111111;
+
+  /* Colors: Accent */
+  --color-accent-100: #f3d1df;
+  --color-accent-200: #e8a3bf;
+  --color-accent-300: #dc729d;
+  --color-accent-400: #cf407a;
+  --color-accent-500: #a82a5d;
+  --color-accent-600: #771e42;
+
+  /* Font families (loaded with next/font in the root layout) */
+  --font-family-nunito: var(--font-nunito), sans-serif;
+  --font-family-dm-sans: var(--font-dm-sans), sans-serif;
+
+  /* Font weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Text styles, for the font shorthand: font: var(--text-h-1); */
+  --text-h-1: var(--font-weight-bold) 3rem / 1.5 var(--font-family-nunito); /* 48/72 */
+  --text-h-2: var(--font-weight-bold) 2.5rem / 1.5 var(--font-family-nunito); /* 40/60 */
+  --text-h-3: var(--font-weight-bold) 2.125rem / 1.5 var(--font-family-nunito); /* 34/51 */
+  --text-h-4: var(--font-weight-bold) 1.75rem / 1.5 var(--font-family-nunito); /* 28/42 */
+  --text-h-5: var(--font-weight-bold) 1.5rem / 1.5 var(--font-family-nunito); /* 24/36 */
+  --text-h-6: var(--font-weight-medium) 1.25rem / 1.5 var(--font-family-nunito); /* 20/30 */
+  --text-b-1: var(--font-weight-regular) 1rem / 1.5 var(--font-family-dm-sans); /* 16/24 */
+  --text-b-2: var(--font-weight-regular) 0.875rem / 1.5 var(--font-family-dm-sans); /* 14/21 */
+  --text-b-3: var(--font-weight-regular) 0.75rem / 1.5 var(--font-family-dm-sans); /* 12/18 */
+  --text-b-4: var(--font-weight-regular) 0.625rem / 1.5 var(--font-family-dm-sans); /* 10/15 */
+
+  /* Spacing */
+  --space-3xs: 0.25rem; /* 4px */
+  --space-2xs: 0.5rem; /* 8px */
+  --space-xs: 1rem; /* 16px */
+  --space-s: 1.5rem; /* 24px */
+  --space-m: 2rem; /* 32px */
+  --space-l: 2.5rem; /* 40px */
+  --space-xl: 3rem; /* 48px */
+  --space-2xl: 4rem; /* 64px */
+  --space-3xl: 5rem; /* 80px */
+  --space-4xl: 6rem; /* 96px */
+
+  /* Radii */
+  --radius-none: 0;
+  --radius-2xs: 0.5rem; /* 8px */
+  --radius-xs: 0.75rem; /* 12px */
+  --radius-s: 1.5rem; /* 24px */
+  --radius-m: 2rem; /* 32px */
+  --radius-l: 3rem; /* 48px */
+  --radius-xl: 4rem; /* 64px */
+  --radius-2xl: 6rem; /* 96px */
+  --radius-3xl: 7.5rem; /* 120px */
+  --radius-full: 999px;
+
+  /* Borders */
+  --border-width: 1px;
+
+  /* Shadows: Drop Shadow/300 */
+  --shadow-drop-300: 0 4px 4px -1px rgb(12 12 13 / 5%), 0 4px 4px -1px rgb(12 12 13 / 10%);
+
+  /* ---------- Semantic ---------- */
+
+  /* Colors */
+  --color-background: var(--color-neutral-200); /* page */
+  --color-surface: var(--color-neutral-100); /* header, cards, search, price badge */
+  --color-text: var(--color-neutral-1000);
+  --color-text-secondary: var(--color-neutral-800); /* scientific name, placeholder, breadcrumb */
+  --color-icon: var(--color-neutral-500); /* search icon */
+  --color-border: var(--color-neutral-400); /* search */
+  --color-primary: var(--color-accent-600); /* add to cart button */
+  --color-on-primary: var(--color-neutral-100);
+
+  /* Typography */
+  --font-family-heading: var(--font-family-nunito);
+  --text-body: var(--text-b-1);
+
+  /* Layout */
+  --layout-max-width: 75rem; /* 1200px */
+  --layout-padding-inline: var(--space-xs); /* 16px */
+}
