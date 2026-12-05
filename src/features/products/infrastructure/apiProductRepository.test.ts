@@ -1,7 +1,7 @@
 // @vitest-environment node
 // Server code: runs in Node instead of the jsdom environment set in vitest.config.mts.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createApiProductRepository } from './apiProductRepository';
+import { createApiProductRepository, getProductRepository } from './apiProductRepository';
 
 const BASE_URL = 'https://api.test/v1';
 const FETCH_OPTIONS = { next: { revalidate: 3600 } };
@@ -49,10 +49,12 @@ beforeEach(() => {
   vi.stubGlobal('fetch', fetchMock);
 });
 
-// After each test: clears fetchMock and restores the real fetch and the console.error spy.
+// After each test: clears fetchMock and restores the real fetch, the environment variables and the
+// console.error spy.
 afterEach(() => {
   fetchMock.mockReset();
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
   vi.restoreAllMocks();
 });
 
@@ -144,5 +146,22 @@ describe('findById', () => {
     fetchMock.mockRejectedValue(new TypeError('fetch failed'));
 
     await expect(repository.findById(orchid.id)).rejects.toThrow('fetch failed');
+  });
+});
+
+describe('getProductRepository', () => {
+  it('uses the API URL from API_BASE_URL', async () => {
+    vi.stubEnv('API_BASE_URL', 'https://env.test/v1');
+    fetchMock.mockResolvedValue(jsonResponse([]));
+
+    await getProductRepository().findAll();
+
+    expect(fetchMock).toHaveBeenCalledWith('https://env.test/v1/product', FETCH_OPTIONS);
+  });
+
+  it('throws when API_BASE_URL is not set', () => {
+    vi.stubEnv('API_BASE_URL', undefined);
+
+    expect(() => getProductRepository()).toThrow('API_BASE_URL');
   });
 });

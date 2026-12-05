@@ -13,3 +13,14 @@ La API llama «Elecho» al helecho (_Pteridium Aquilinum_), y el diseño del lis
 ## Precios con el formato del diseño
 
 Los diseños muestran los precios como «€4.95», no con el formato español «4,95 €». `formatPrice` sigue el diseño.
+
+## La búsqueda se filtra en el servidor
+
+La búsqueda vive en la URL (`?q=`). La página la lee en el servidor, pide los productos al repositorio y devuelve solo los que coinciden. Al principio planteamos filtrar en el navegador, que con 8 productos es instantáneo, pero elegimos el servidor porque:
+
+- es el patrón que recomienda Next.js para buscar con parámetros de la URL;
+- funciona sin JavaScript y la página llega ya filtrada;
+- el navegador recibe solo los productos que se muestran, no el catálogo entero;
+- si el catálogo crece, basta con pasar la búsqueda a la API, sin cambiar la interfaz.
+
+A cambio, cada búsqueda es una petición al servidor de Next (tras 300 ms sin escribir). No llega a la API, porque sus datos están en caché una hora.

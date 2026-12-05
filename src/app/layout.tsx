@@ -3,6 +3,7 @@ import { DM_Sans, Nunito } from 'next/font/google';
 import '@/shared/styles/tokens.css';
 import '@/shared/styles/globals.css';
 import { Header } from '@/shared/ui/Header';
+import { PageContainer } from '@/shared/ui/PageContainer';
 
 const nunito = Nunito({
   variable: '--font-nunito',
@@ -27,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="es" className={`${nunito.variable} ${dmSans.variable}`}>
       <body>
         <Header />
-        {children}
+        <PageContainer>{children}</PageContainer>
       </body>
     </html>
   );
