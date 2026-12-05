@@ -1,5 +1,6 @@
 import { searchProducts } from '@/features/products/application/searchProducts';
 import { getProductRepository } from '@/features/products/infrastructure/apiProductRepository';
+import { ProductGrid } from '@/features/products/ui/ProductGrid/ProductGrid';
 import { SearchBox } from '@/features/products/ui/SearchBox/SearchBox';
 import { VisuallyHidden } from '@/shared/ui/VisuallyHidden/VisuallyHidden';
 
@@ -13,12 +14,7 @@ export default async function Home({ searchParams }: PageProps<'/'>) {
     <>
       <VisuallyHidden as="h1">Dulces Pétalos</VisuallyHidden>
       <SearchBox query={query} />
-      {/* Temporary: step 18 replaces this list with the grid of product cards. */}
-      <ul>
-        {products.map((product) => (
-          <li key={product.id}>{product.name}</li>
-        ))}
-      </ul>
+      <ProductGrid products={products} />
     </>
   );
 }

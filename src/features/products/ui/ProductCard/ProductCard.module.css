@@ -1,0 +1,88 @@
+.product-card {
+  /* The hover state: the desktop design marks the first card with an extra shadow, and we show it
+     as a stronger shadow of the card (see docs/decisions.md). A larger --shadow-drop-300, with
+     no token. */
+  --product-card-hover-shadow:
+    0 12px 24px -6px rgb(12 12 13 / 15%), 0 4px 8px -2px rgb(12 12 13 / 10%);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-xs);
+  border-radius: var(--radius-m);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-drop-300);
+  transition: box-shadow 150ms ease-out;
+}
+
+.product-card__name {
+  font: var(--text-h-4);
+}
+
+.product-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The link covers the whole card: a click anywhere opens the detail, the card is a single tab
+   stop and screen readers name the link after the product only. z-index puts it above the
+   image, which is positioned. */
+.product-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.product-card__binomial-name {
+  margin-block-start: var(--space-2xs);
+  color: var(--color-text-secondary);
+}
+
+.product-card__media {
+  position: relative;
+  /* 300px in the designs, on desktop and on mobile */
+  height: 18.75rem;
+  margin-block-start: var(--space-xs);
+  overflow: hidden;
+  border-radius: var(--radius-s);
+}
+
+.product-card__image {
+  object-fit: cover;
+}
+
+/* The price and the arrow: white shapes 40px high, 8px from the bottom corners of the image. */
+.product-card__price,
+.product-card__arrow {
+  position: absolute;
+  inset-block-end: var(--space-2xs);
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+}
+
+.product-card__price {
+  inset-inline-start: var(--space-2xs);
+  padding-inline: var(--space-xs);
+  font: var(--text-h-6);
+}
+
+.product-card__arrow {
+  inset-inline-end: var(--space-2xs);
+  justify-content: center;
+  width: 2.5rem;
+}
+
+@media (hover: hover) {
+  .product-card:hover {
+    box-shadow: var(--product-card-hover-shadow);
+  }
+}
+
+/* The same shadow when the card has the keyboard focus. */
+.product-card:has(.product-card__link:focus-visible) {
+  box-shadow: var(--product-card-hover-shadow);
+}

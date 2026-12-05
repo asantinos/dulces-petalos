@@ -30,7 +30,7 @@ Orden de trabajo del proyecto. El alcance y las reglas están en [AGENTS.md](../
 
 - [x] 16. Header con el logo
 - [x] 17. Buscador con `?q=` en la URL
-- [ ] 18. Rejilla responsive y tarjeta de producto
+- [x] 18. Rejilla responsive y tarjeta de producto
 - [ ] 19. Detalle, migas de pan y metadata
 - [ ] 20. Estados de carga, error y 404
 

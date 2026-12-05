@@ -24,3 +24,11 @@ La búsqueda vive en la URL (`?q=`). La página la lee en el servidor, pide los 
 - si el catálogo crece, basta con pasar la búsqueda a la API, sin cambiar la interfaz.
 
 A cambio, cada búsqueda es una petición al servidor de Next (tras 300 ms sin escribir). No llega a la API, porque sus datos están en caché una hora.
+
+## La sombra de la primera tarjeta es el hover
+
+En el diseño de escritorio solo la primera tarjeta tiene una sombra bajo la imagen, y en el de móvil no la tiene ninguna. La interpretamos como el estado hover, pero en lugar de sombrear la imagen, el hover marca más la sombra de la propia tarjeta: sutil, pero se nota. Aparece al pasar el ratón por una tarjeta, y también cuando la tarjeta tiene el foco del teclado. Esa sombra no tiene token, así que está en `ProductCard.module.css` con un comentario.
+
+## Dos columnas en tablet
+
+Los diseños solo muestran el escritorio, con 3 columnas, y el móvil, con 1. En tablet la rejilla tiene 2 columnas desde 48rem (768px), y 3 desde 64rem (1024px). A 768px salen tarjetas de 356px, casi como la de móvil (361px). Con 3 columnas serían de 229px y la imagen quedaría muy estrecha.

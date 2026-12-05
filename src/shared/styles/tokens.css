@@ -2,8 +2,8 @@
  * Design tokens from the Figma file (Foundations page).
  * First the primitives, with the Figma names; then the semantic tokens the app uses.
  *
- * Breakpoint: 48rem (768px), mobile-first. Custom properties don't work inside
- * media queries, so write it as a literal: @media (width >= 48rem).
+ * Breakpoints, mobile-first: 48rem (768px, tablet) and 64rem (1024px, desktop). Custom
+ * properties don't work inside media queries, so write them as literals: @media (width >= 48rem).
  */
 :root {
   /* ---------- Primitives ---------- */
