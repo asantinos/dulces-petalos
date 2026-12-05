@@ -22,7 +22,7 @@ Orden de trabajo del proyecto. El alcance y las reglas están en [AGENTS.md](../
 
 ## Dominio y datos (con TDD)
 
-- [ ] 13. Modelo `Product` y puerto `ProductRepository`
+- [x] 13. Modelo `Product` y puerto `ProductRepository`
 - [ ] 14. Adaptador de la API con validación
 - [ ] 15. `filterProducts`, `formatPrice` y textos de cuidados
 

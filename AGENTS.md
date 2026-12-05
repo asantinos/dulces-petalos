@@ -81,6 +81,12 @@ src/
 - Código, nombres y commits en inglés, con [Conventional Commits](https://www.conventionalcommits.org/).
 - Textos de la interfaz en español.
 
+### Nombres de archivo
+
+- camelCase: `productRepository.ts`, `formatPrice.ts`.
+- PascalCase para los componentes y sus estilos: `ProductCard.tsx`, `ProductCard.module.css`.
+- En `src/app/`, los nombres que exige Next.js: `page.tsx`, `layout.tsx`, `not-found.tsx`.
+
 ### Estilos
 
 - CSS Modules, clases BEM y variables de `src/shared/styles/tokens.css`.
