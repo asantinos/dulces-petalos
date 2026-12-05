@@ -11,7 +11,9 @@
 
 body {
   font: var(--text-body);
-  min-height: 100vh;
+  /* dvh, not vh: on mobile, 100vh also counts the area of the browser bars, so the page scrolls
+     even when its content fits. 100dvh is the height that is visible at each moment. */
+  min-height: 100dvh;
   color: var(--color-text);
   background-color: var(--color-background);
   -webkit-font-smoothing: antialiased;
