@@ -48,8 +48,10 @@
   border-radius: var(--radius-s);
 }
 
+/* The background fills the space while the image loads, and stays if it fails. */
 .product-card__image {
   object-fit: cover;
+  background-color: var(--color-image-placeholder);
 }
 
 /* The price and the arrow: white shapes 40px high, 8px from the bottom corners of the image. */

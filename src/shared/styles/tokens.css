@@ -88,6 +88,7 @@
   --color-text-secondary: var(--color-neutral-800); /* scientific name, placeholder, breadcrumb */
   --color-icon: var(--color-neutral-500); /* search icon */
   --color-border: var(--color-neutral-400); /* search */
+  --color-image-placeholder: var(--color-neutral-300); /* space of an image while it loads */
   --color-primary: var(--color-accent-600); /* add to cart button */
   --color-on-primary: var(--color-neutral-100);
 
