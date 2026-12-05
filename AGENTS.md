@@ -22,6 +22,8 @@ Catálogo web de la floristería Dulces Pétalos en Next.js: un listado de produ
 
 Plan de trabajo: [docs/plan.md](docs/plan.md)
 
+Decisiones: [docs/decisions.md](docs/decisions.md)
+
 Producción (Vercel): https://dulces-petalos-asantinos.vercel.app/
 
 ## Alcance
@@ -34,7 +36,7 @@ Producción (Vercel): https://dulces-petalos-asantinos.vercel.app/
 ### Pantallas
 
 - **Listado**: todos los productos de la API en una rejilla responsive de 3 por fila como máximo, con un buscador que filtra por nombre o nombre científico. Cada producto enlaza a su detalle.
-- **Detalle**: imagen, nombre, nombre científico, precio, riegos por semana, tipo de fertilizante y altura, con navegación para volver al listado. Los datos se piden a `/product/:id`.
+- **Detalle**: imagen, nombre, nombre científico, precio, riegos por semana y tipo de fertilizante, con navegación para volver al listado. Los datos se piden a `/product/:id`.
 - **Header** con el logo en todas las páginas.
 
 ### Diseño
@@ -51,6 +53,7 @@ Míralas antes de maquetar una pantalla y respeta el diseño tal cual.
 ### Fuera del alcance
 
 - El carrito: el botón se ve pero no hace nada.
+- La altura del producto: la API la devuelve, pero no sale en los diseños.
 - Login y pedidos.
 - Cualquier cosa que no aparezca en los diseños.
 
