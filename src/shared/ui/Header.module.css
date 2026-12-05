@@ -1,0 +1,11 @@
+.header {
+  display: flex;
+  justify-content: center;
+  /* 8px + the 50px logo + 8px = 66px, the height of the header in the designs */
+  padding-block: var(--space-2xs);
+  background-color: var(--color-surface);
+}
+
+.header__link {
+  display: block;
+}
