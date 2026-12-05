@@ -90,6 +90,13 @@ src/
 - PascalCase para los componentes y sus estilos: `ProductCard.tsx`, `ProductCard.module.css`.
 - En `src/app/`, los nombres que exige Next.js: `page.tsx`, `layout.tsx`, `not-found.tsx`.
 
+### Componentes
+
+- Cada componente va en su carpeta, con su estilo y su test: `SearchBox/SearchBox.tsx`, `SearchBox/SearchBox.module.css` y `SearchBox/SearchBox.test.tsx`.
+- Los iconos van en `src/shared/ui/icons/`.
+- Lo que no es un componente va suelto en `ui/`, con su test al lado: `careInstructions.ts`.
+- Sin archivos `index`: se importa el archivo directamente, `@/shared/ui/Header/Header`.
+
 ### Estilos
 
 - CSS Modules, clases BEM y variables de `src/shared/styles/tokens.css`.

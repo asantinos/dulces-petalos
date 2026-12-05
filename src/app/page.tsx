@@ -1,7 +1,7 @@
 import { searchProducts } from '@/features/products/application/searchProducts';
 import { getProductRepository } from '@/features/products/infrastructure/apiProductRepository';
-import { SearchBox } from '@/features/products/ui/SearchBox';
-import { VisuallyHidden } from '@/shared/ui/VisuallyHidden';
+import { SearchBox } from '@/features/products/ui/SearchBox/SearchBox';
+import { VisuallyHidden } from '@/shared/ui/VisuallyHidden/VisuallyHidden';
 
 export default async function Home({ searchParams }: PageProps<'/'>) {
   const { q } = await searchParams;

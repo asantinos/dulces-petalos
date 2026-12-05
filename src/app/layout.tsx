@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { DM_Sans, Nunito } from 'next/font/google';
 import '@/shared/styles/tokens.css';
 import '@/shared/styles/globals.css';
-import { Header } from '@/shared/ui/Header';
-import { PageContainer } from '@/shared/ui/PageContainer';
+import { Header } from '@/shared/ui/Header/Header';
+import { PageContainer } from '@/shared/ui/PageContainer/PageContainer';
 
 const nunito = Nunito({
   variable: '--font-nunito',

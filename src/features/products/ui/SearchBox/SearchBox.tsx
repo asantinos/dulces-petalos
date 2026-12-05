@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, type ChangeEvent, type FormEvent } from 'react';
-import { SearchIcon } from '@/shared/ui/SearchIcon';
+import { SearchIcon } from '@/shared/ui/icons/SearchIcon';
 import styles from './SearchBox.module.css';
 
 const DEBOUNCE_MS = 300;
