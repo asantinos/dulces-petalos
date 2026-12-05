@@ -1,0 +1,81 @@
+/* Mobile: the image on top and the information below. From 48rem: two columns, the image in the
+   left half. */
+.product-detail {
+  display: grid;
+  align-items: start;
+  gap: var(--space-l);
+}
+
+@media (width >= 48rem) {
+  .product-detail {
+    grid-template-columns: 50% minmax(0, 1fr);
+  }
+}
+
+.product-detail__image {
+  width: 100%;
+  /* 250px on mobile, cropped */
+  height: 15.625rem;
+  object-fit: cover;
+  border-radius: var(--radius-m);
+}
+
+/* The whole image, at its own proportions, as in the desktop design (see docs/decisions.md). */
+@media (width >= 48rem) {
+  .product-detail__image {
+    height: auto;
+  }
+}
+
+.product-detail__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-detail__name {
+  font: var(--text-h-1);
+}
+
+.product-detail__binomial-name {
+  margin-block-start: var(--space-3xs);
+  color: var(--color-text-secondary);
+}
+
+.product-detail__price {
+  margin-block-start: var(--space-s);
+  font: var(--text-h-4);
+}
+
+/* The "·" of each instruction is the marker of the list, with the text 24px in. */
+.product-detail__care {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin-block-start: var(--space-s);
+  padding-inline-start: var(--space-s);
+  font: var(--text-b-2);
+}
+
+.product-detail__care li::marker {
+  content: '· ';
+}
+
+.product-detail__cart-button {
+  /* 44px high, from the designs */
+  min-height: 2.75rem;
+  margin-block-start: var(--space-s);
+  padding-inline: var(--space-xs);
+  border: none;
+  border-radius: var(--radius-full);
+  font: var(--text-b-2);
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* Full width on mobile; from 48rem it fits its text. */
+@media (width >= 48rem) {
+  .product-detail__cart-button {
+    align-self: flex-start;
+  }
+}

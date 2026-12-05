@@ -32,3 +32,9 @@ En el diseño de escritorio solo la primera tarjeta tiene una sombra bajo la ima
 ## Dos columnas en tablet
 
 Los diseños solo muestran el escritorio, con 3 columnas, y el móvil, con 1. En tablet la rejilla tiene 2 columnas desde 48rem (768px), y 3 desde 64rem (1024px). A 768px salen tarjetas de 356px, casi como la de móvil (361px). Con 3 columnas serían de 229px y la imagen quedaría muy estrecha.
+
+## La imagen del detalle, con su proporción natural
+
+En el diseño de escritorio, la imagen del detalle mide 600×905px, que es justo la proporción de la foto del aloe que da la API (199×300). La mostramos entera y con su proporción natural, sin recortarla en un marco fijo, así que las fotos apaisadas, como la de la rosa de damasco, salen más bajas. Desde 48rem el detalle va en dos columnas, con la imagen en la mitad izquierda. En móvil la imagen mide 250px de alto y se recorta, como en el diseño.
+
+La API no da el tamaño de las imágenes, así que `width` y `height` solo reservan el hueco (600×900) mientras la imagen carga, y con `height: auto` el navegador usa su proporción real en cuanto llega. En escritorio la imagen está sola en su columna, así que si cambia de alto no se mueve nada más.
