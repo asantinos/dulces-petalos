@@ -4,6 +4,7 @@ import { getProductRepository } from '@/features/products/infrastructure/apiProd
 import { NoResults } from '@/features/products/ui/NoResults/NoResults';
 import { ProductGrid } from '@/features/products/ui/ProductGrid/ProductGrid';
 import { ProductGridSkeleton } from '@/features/products/ui/ProductGridSkeleton/ProductGridSkeleton';
+import { getResultsMessage } from '@/features/products/ui/resultsMessage';
 import { SearchBox } from '@/features/products/ui/SearchBox/SearchBox';
 import { VisuallyHidden } from '@/shared/ui/VisuallyHidden/VisuallyHidden';
 
@@ -29,5 +30,12 @@ export default async function Home({ searchParams }: PageProps<'/'>) {
 async function ProductResults({ query }: { query: string }) {
   const products = await searchProducts(getProductRepository(), query);
 
-  return products.length > 0 ? <ProductGrid products={products} /> : <NoResults query={query} />;
+  // The status stays in the page from one search to the next and only its text changes, so screen
+  // readers announce each result. A role="status" that appears with its text isn't always read.
+  return (
+    <>
+      <VisuallyHidden role="status">{getResultsMessage(products.length, query)}</VisuallyHidden>
+      {products.length > 0 ? <ProductGrid products={products} /> : <NoResults query={query} />}
+    </>
+  );
 }

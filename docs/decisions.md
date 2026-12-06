@@ -47,4 +47,15 @@ Los diseños no muestran qué pasa mientras cargan los datos, cuando falla la AP
 - **Carga del detalle**: no tiene. Las páginas se generan en el build y los enlaces las precargan enteras, así que se abren al momento. Además, un `loading.tsx` empezaría a enviar la página con estado 200 antes de saber si el producto existe, y un id que no existe dejaría de devolver 404.
 - **Error**: `app/error.tsx` sirve para el listado y para el detalle. Dice que no se ha podido cargar la página y ofrece «Reintentar», que vuelve a pedir los datos. El header se mantiene.
 - **404**: `app/not-found.tsx` sirve para los productos que no existen y para cualquier dirección que no sea una página, con un enlace a todos los productos. Devuelve el estado 404.
-- **Búsqueda sin resultados**: un mensaje con la búsqueda, una sugerencia y un enlace a todos los productos. Lleva `role="status"` para que los lectores de pantalla lo anuncien.
+- **Búsqueda sin resultados**: un mensaje con la búsqueda, una sugerencia y un enlace a todos los productos. Los lectores de pantalla lo oyen por el estado de la búsqueda (ver «Accesibilidad»).
+
+## Accesibilidad
+
+Lo que ya cumplía la web: las zonas de la página (`header`, `main`, la búsqueda y las migas de pan), un `h1` por página, el orden del teclado, los textos alternativos, el contraste de los textos (el más bajo, 5,97:1) y la página a 320px sin scroll horizontal. Además:
+
+- **Foco del teclado**: los diseños no lo muestran. Usamos un anillo de 2px con el color primario (`--color-focus`), igual en todos los navegadores, porque el de cada navegador es distinto y puede ser fino y de poco contraste. En la tarjeta, el anillo rodea la tarjeta entera, que es lo que abre el enlace, y no solo el nombre.
+- **Resultado de la búsqueda**: un texto oculto con `role="status"` anuncia lo que encuentra cada búsqueda, como «3 productos para «rosa»» o «No hay productos que coincidan con «xyz».». Se queda en la página de una búsqueda a otra y solo cambia su texto, porque un `role="status"` que aparece ya con su texto no siempre se lee. Por eso el mensaje visible de la búsqueda sin resultados no lleva `role="status"`: se oiría dos veces.
+- **La rejilla también es una lista en Safari**: Safari no trata como lista un `ul` sin viñetas, así que la rejilla lleva `role="list"`. Las migas de pan no lo necesitan, porque están dentro de un `nav`.
+- **El borde del buscador, como en el diseño**: `#bbbbbb` sobre blanco da 1,92:1, por debajo del 3:1 que pide WCAG para el borde de un campo. Lo mantenemos como en el diseño. Con Neutral/600 llegaría a 3,27:1.
+- **Los nombres científicos, sin `lang="la"`**: WCAG no lo pide para términos técnicos, y casi ningún lector de pantalla tiene voz en latín.
+- **Sin enlace para saltar al contenido**: antes del contenido solo está el logo, una sola parada del teclado.

@@ -50,6 +50,13 @@ p {
   text-wrap: pretty;
 }
 
+/* The keyboard focus: the same ring on every browser, in the primary color. :focus-visible shows
+   it when moving with the keyboard, not on a click. */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

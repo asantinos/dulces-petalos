@@ -94,6 +94,11 @@
   --color-shimmer: color-mix(in srgb, var(--color-neutral-100) 60%, transparent);
   --color-primary: var(--color-accent-600); /* add to cart button */
   --color-on-primary: var(--color-neutral-100);
+  --color-focus: var(--color-primary); /* keyboard focus ring: 9.7:1 on the page, 10:1 on white */
+
+  /* Keyboard focus ring. Not in the designs (see docs/decisions.md). */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
 
   /* Typography */
   --font-family-heading: var(--font-family-nunito);

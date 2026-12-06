@@ -37,6 +37,12 @@ describe('ProductGrid', () => {
     ]);
   });
 
+  it('says that it is a list, which Safari forgets for a list without bullets', () => {
+    render(<ProductGrid products={products} />);
+
+    expect(screen.getByRole('list')).toHaveAttribute('role', 'list');
+  });
+
   it('loads the images of the first row eagerly and the rest lazily', () => {
     const { container } = render(<ProductGrid products={products} />);
 

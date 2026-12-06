@@ -14,4 +14,10 @@ describe('VisuallyHidden', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Dulces Pétalos' })).toBeInTheDocument();
   });
+
+  it('can be a status that screen readers announce', () => {
+    render(<VisuallyHidden role="status">3 productos</VisuallyHidden>);
+
+    expect(screen.getByRole('status')).toHaveTextContent('3 productos');
+  });
 });

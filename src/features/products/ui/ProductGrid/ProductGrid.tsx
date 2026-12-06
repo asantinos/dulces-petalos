@@ -7,8 +7,10 @@ const FIRST_ROW = 3;
 
 /** The product list: a grid of up to 3 cards per row. */
 export function ProductGrid({ products }: { products: Product[] }) {
+  // role="list": Safari doesn't treat a list without bullets as a list, and VoiceOver wouldn't say
+  // how many products there are.
   return (
-    <ul className={styles['product-grid']}>
+    <ul role="list" className={styles['product-grid']}>
       {products.map((product, index) => (
         <li key={product.id}>
           <ProductCard product={product} eager={index < FIRST_ROW} />

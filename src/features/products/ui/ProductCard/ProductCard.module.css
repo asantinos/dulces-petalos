@@ -84,7 +84,18 @@
   }
 }
 
-/* The same shadow when the card has the keyboard focus. */
+/* The keyboard focus: the ring goes around the whole card, which is what the link covers, and not
+   only around the name. The card also gets the hover shadow. */
 .product-card:has(.product-card__link:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
   box-shadow: var(--product-card-hover-shadow);
+}
+
+/* The ring of the name goes away only where the card can show it, so a browser without :has()
+   still shows the focus on the name. */
+@supports selector(:has(*)) {
+  .product-card__link:focus-visible {
+    outline: none;
+  }
 }
