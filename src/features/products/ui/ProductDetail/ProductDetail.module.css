@@ -19,7 +19,7 @@
   object-fit: cover;
   border-radius: var(--radius-m);
   /* Fills the space while the image loads, and stays if it fails. */
-  background-color: var(--color-image-placeholder);
+  background-color: var(--color-placeholder);
 }
 
 /* The whole image, at its own proportions, as in the desktop design (see docs/decisions.md). */

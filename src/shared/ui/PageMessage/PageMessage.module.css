@@ -1,0 +1,34 @@
+/* Not in the designs (see docs/decisions.md): centered, with the text styles of the app and the
+   action with the look of the add to cart button. */
+.page-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-block: var(--space-2xl);
+  text-align: center;
+}
+
+.page-message__title {
+  font: var(--text-h-4);
+}
+
+.page-message__description {
+  color: var(--color-text-secondary);
+}
+
+.page-message__action {
+  display: inline-flex;
+  align-items: center;
+  /* 44px high, like the add to cart button */
+  min-height: 2.75rem;
+  margin-block-start: var(--space-xs);
+  padding-inline: var(--space-xs);
+  border: none;
+  border-radius: var(--radius-full);
+  font: var(--text-b-2);
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+  text-decoration: none;
+  cursor: pointer;
+}

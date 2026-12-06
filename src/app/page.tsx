@@ -1,6 +1,9 @@
+import { Suspense } from 'react';
 import { searchProducts } from '@/features/products/application/searchProducts';
 import { getProductRepository } from '@/features/products/infrastructure/apiProductRepository';
+import { NoResults } from '@/features/products/ui/NoResults/NoResults';
 import { ProductGrid } from '@/features/products/ui/ProductGrid/ProductGrid';
+import { ProductGridSkeleton } from '@/features/products/ui/ProductGridSkeleton/ProductGridSkeleton';
 import { SearchBox } from '@/features/products/ui/SearchBox/SearchBox';
 import { VisuallyHidden } from '@/shared/ui/VisuallyHidden/VisuallyHidden';
 
@@ -8,13 +11,23 @@ export default async function Home({ searchParams }: PageProps<'/'>) {
   const { q } = await searchParams;
   // ?q=a&q=b gives a list: the search uses the first one.
   const query = (Array.isArray(q) ? q[0] : q) ?? '';
-  const products = await searchProducts(getProductRepository(), query);
 
+  // The search box shows at once and the products arrive later, with the skeleton meanwhile. Not
+  // a loading.tsx, which would replace the search box too on every search (see docs/decisions.md).
+  // While a search loads, React keeps the previous results on screen.
   return (
     <>
       <VisuallyHidden as="h1">Dulces Pétalos</VisuallyHidden>
       <SearchBox query={query} />
-      <ProductGrid products={products} />
+      <Suspense fallback={<ProductGridSkeleton />}>
+        <ProductResults query={query} />
+      </Suspense>
     </>
   );
+}
+
+async function ProductResults({ query }: { query: string }) {
+  const products = await searchProducts(getProductRepository(), query);
+
+  return products.length > 0 ? <ProductGrid products={products} /> : <NoResults query={query} />;
 }

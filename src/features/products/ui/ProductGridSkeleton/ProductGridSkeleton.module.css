@@ -1,0 +1,70 @@
+/* The same box as ProductCard, 422px high, so nothing moves when the products arrive. Each bar
+   sits in the line of its text: 28px in the 42px line of the name, and 16px in the 24px line of
+   the scientific name. */
+.product-grid-skeleton__card {
+  position: relative;
+  /* Flex, so the margins of the bars add up instead of collapsing. */
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-xs);
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-drop-300);
+}
+
+/* Shimmer: a band of light that crosses the card from left to right, over all its bars at once.
+   It's light over white, so it only shows on the grey bars. Only if the user doesn't ask the
+   system to reduce motion. Animates transform, which doesn't repaint. */
+@media (prefers-reduced-motion: no-preference) {
+  .product-grid-skeleton__card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      90deg,
+      transparent 25%,
+      var(--color-shimmer) 50%,
+      transparent 75%
+    );
+    transform: translateX(-100%);
+    animation: product-grid-skeleton-shimmer 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes product-grid-skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.product-grid-skeleton__name,
+.product-grid-skeleton__binomial-name,
+.product-grid-skeleton__image {
+  background-color: var(--color-placeholder);
+}
+
+.product-grid-skeleton__name,
+.product-grid-skeleton__binomial-name {
+  border-radius: var(--radius-full);
+}
+
+.product-grid-skeleton__name {
+  width: 60%;
+  height: 1.75rem;
+  margin-block: 0.4375rem;
+}
+
+.product-grid-skeleton__binomial-name {
+  width: 40%;
+  height: 1rem;
+  /* 8px below the name, plus the 4px above the bar in its line */
+  margin-block: calc(var(--space-2xs) + var(--space-3xs)) var(--space-3xs);
+}
+
+.product-grid-skeleton__image {
+  /* 300px, like the image of the card */
+  height: 18.75rem;
+  margin-block-start: var(--space-xs);
+  border-radius: var(--radius-s);
+}

@@ -38,3 +38,13 @@ Los diseños solo muestran el escritorio, con 3 columnas, y el móvil, con 1. En
 En el diseño de escritorio, la imagen del detalle mide 600×905px, que es justo la proporción de la foto del aloe que da la API (199×300). La mostramos entera y con su proporción natural, sin recortarla en un marco fijo, así que las fotos apaisadas, como la de la rosa de damasco, salen más bajas. Desde 48rem el detalle va en dos columnas, con la imagen en la mitad izquierda. En móvil la imagen mide 250px de alto y se recorta, como en el diseño.
 
 La API no da el tamaño de las imágenes, así que `width` y `height` solo reservan el hueco (600×900) mientras la imagen carga, y con `height: auto` el navegador usa su proporción real en cuanto llega. En escritorio la imagen está sola en su columna, así que si cambia de alto no se mueve nada más.
+
+## Estados que no están en el diseño
+
+Los diseños no muestran qué pasa mientras cargan los datos, cuando falla la API, cuando una página no existe o cuando una búsqueda no encuentra nada. Los resolvemos con los estilos que ya usa la web: textos centrados, el gris de `--color-placeholder` y la acción con la forma del botón «Añadir al carrito».
+
+- **Carga del listado**: un esqueleto de 6 tarjetas grises del mismo tamaño que las reales, que anuncia «Cargando productos…» a los lectores de pantalla. Una franja de luz suave recorre cada tarjeta de izquierda a derecha (shimmer), salvo si el sistema pide reducir el movimiento (`prefers-reduced-motion`). Va en un `Suspense` alrededor de los resultados, no en un `loading.tsx`: ese archivo envolvería la página entera y, como cada búsqueda cambia `?q=`, el buscador desaparecería mientras se escribe. Mientras carga una búsqueda se siguen viendo los resultados anteriores.
+- **Carga del detalle**: no tiene. Las páginas se generan en el build y los enlaces las precargan enteras, así que se abren al momento. Además, un `loading.tsx` empezaría a enviar la página con estado 200 antes de saber si el producto existe, y un id que no existe dejaría de devolver 404.
+- **Error**: `app/error.tsx` sirve para el listado y para el detalle. Dice que no se ha podido cargar la página y ofrece «Reintentar», que vuelve a pedir los datos. El header se mantiene.
+- **404**: `app/not-found.tsx` sirve para los productos que no existen y para cualquier dirección que no sea una página, con un enlace a todos los productos. Devuelve el estado 404.
+- **Búsqueda sin resultados**: un mensaje con la búsqueda, una sugerencia y un enlace a todos los productos. Lleva `role="status"` para que los lectores de pantalla lo anuncien.
