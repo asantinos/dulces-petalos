@@ -131,11 +131,14 @@ src/
 - `npm run format:check`: comprueba el formato sin cambiar nada (lo usa el CI).
 - `npm run test`: ejecuta los tests una vez (lo usa el CI).
 - `npm run test:watch`: ejecuta los tests en modo watch.
-- `npm run test:e2e`: ejecuta los tests end-to-end con Playwright (compila y arranca la app si no está en marcha).
+- `npm run test:e2e`: ejecuta los tests end-to-end con Playwright, contra la API real (lo usa el CI). Si la app ya está en marcha en el puerto 3000, por ejemplo con `npm run dev`, usa esa; si no, la compila y la arranca.
 
 ## CI
 
-`.github/workflows/ci.yml` se ejecuta en cada push a `main` y en cada pull request: lint, format:check, typecheck, test y build.
+`.github/workflows/ci.yml` se ejecuta en cada push a `main` y en cada pull request, con dos trabajos en paralelo:
+
+- **Checks**: lint, format:check, typecheck, test y build.
+- **E2E**: los tests end-to-end en Chromium, en escritorio y en móvil. Si fallan, sube las trazas de `test-results/` como artefacto.
 
 ## Variables de entorno
 

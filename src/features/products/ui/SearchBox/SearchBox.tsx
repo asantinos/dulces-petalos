@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useEffectEvent, useRef, type ChangeEvent, type FormEvent } from 'react';
 import { SearchIcon } from '@/shared/ui/icons/SearchIcon';
 import styles from './SearchBox.module.css';
 
@@ -25,6 +25,25 @@ export function SearchBox({ query }: { query: string }) {
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  // Text typed before the page became interactive didn't search: React wasn't listening yet, and
+  // now it doesn't take that text as a change. So when the box loads, if its text isn't the query
+  // of the URL, it searches it as if the user had just typed it.
+  const searchTextTypedBeforeLoad = useEffectEvent(() => {
+    const value = inputRef.current?.value ?? '';
+    if (value.trim() !== sentQuery.current) {
+      scheduleSearch(value);
+    }
+  });
+
+  useEffect(() => {
+    searchTextTypedBeforeLoad();
+  }, []);
+
+  function scheduleSearch(value: string) {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => search(value), DEBOUNCE_MS);
+  }
+
   function search(value: string) {
     window.clearTimeout(timer.current);
     const nextQuery = value.trim();
@@ -36,9 +55,7 @@ export function SearchBox({ query }: { query: string }) {
   }
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
-    const { value } = event.target;
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => search(value), DEBOUNCE_MS);
+    scheduleSearch(event.target.value);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {

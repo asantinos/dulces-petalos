@@ -1,6 +1,8 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { SearchBox } from './SearchBox';
 
 // The search box navigates with the Next.js router, which only exists inside the app.
@@ -33,6 +35,23 @@ function setup(query = '') {
 function waitForDebounce(ms = DEBOUNCE_MS) {
   act(() => {
     vi.advanceTimersByTime(ms);
+  });
+}
+
+/** Like the page: the HTML of the server first, the text the user types before the JavaScript
+ *  loads, and then React hydrating the box. */
+async function hydrateWithTypedText(query: string, typedText: string) {
+  const container = document.createElement('div');
+  container.innerHTML = renderToString(<SearchBox query={query} />);
+  document.body.append(container);
+  container.querySelector('input')!.value = typedText;
+
+  const root = await act(async () => hydrateRoot(container, <SearchBox query={query} />));
+
+  // Testing Library only cleans up what it renders itself.
+  onTestFinished(() => {
+    act(() => root.unmount());
+    container.remove();
   });
 }
 
@@ -118,5 +137,20 @@ describe('SearchBox', () => {
     rerender(<SearchBox query="rosa" />);
 
     expect(input).toHaveValue('rosa d');
+  });
+
+  it('searches the text typed before the page became interactive', async () => {
+    await hydrateWithTypedText('', 'rosa');
+
+    waitForDebounce();
+    expect(replace).toHaveBeenCalledOnce();
+    expect(replace).toHaveBeenCalledWith('/?q=rosa', { scroll: false });
+  });
+
+  it("doesn't search when the page loads with the query of the URL in the box", async () => {
+    await hydrateWithTypedText('rosa', 'rosa');
+
+    waitForDebounce();
+    expect(replace).not.toHaveBeenCalled();
   });
 });

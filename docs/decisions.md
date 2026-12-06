@@ -19,11 +19,13 @@ Los diseños muestran los precios como «€4.95», no con el formato español �
 La búsqueda vive en la URL (`?q=`). La página la lee en el servidor, pide los productos al repositorio y devuelve solo los que coinciden. Al principio planteamos filtrar en el navegador, que con 8 productos es instantáneo, pero elegimos el servidor porque:
 
 - es el patrón que recomienda Next.js para buscar con parámetros de la URL;
-- funciona sin JavaScript y la página llega ya filtrada;
+- el formulario busca sin JavaScript: manda la búsqueda a `?q=` y el servidor filtra los productos;
 - el navegador recibe solo los productos que se muestran, no el catálogo entero;
 - si el catálogo crece, basta con pasar la búsqueda a la API, sin cambiar la interfaz.
 
 A cambio, cada búsqueda es una petición al servidor de Next (tras 300 ms sin escribir). No llega a la API, porque sus datos están en caché una hora.
+
+Con el JavaScript desactivado en el navegador, los resultados pueden quedarse en el esqueleto de carga. Si los productos no están listos cuando React empieza a enviar la página, los manda después en un bloque oculto, con un script que los pone en el lugar del esqueleto, y sin JavaScript ese script no se ejecuta. Lo aceptamos porque es un caso raro.
 
 ## La sombra de la primera tarjeta es el hover
 
@@ -43,7 +45,7 @@ La API no da el tamaño de las imágenes, así que `width` y `height` solo reser
 
 Los diseños no muestran qué pasa mientras cargan los datos, cuando falla la API, cuando una página no existe o cuando una búsqueda no encuentra nada. Los resolvemos con los estilos que ya usa la web: textos centrados, el gris de `--color-placeholder` y la acción con la forma del botón «Añadir al carrito».
 
-- **Carga del listado**: un esqueleto de 6 tarjetas grises del mismo tamaño que las reales, que anuncia «Cargando productos…» a los lectores de pantalla. Una franja de luz suave recorre cada tarjeta de izquierda a derecha (shimmer), salvo si el sistema pide reducir el movimiento (`prefers-reduced-motion`). Va en un `Suspense` alrededor de los resultados, no en un `loading.tsx`: ese archivo envolvería la página entera y, como cada búsqueda cambia `?q=`, el buscador desaparecería mientras se escribe. Mientras carga una búsqueda se siguen viendo los resultados anteriores.
+- **Carga del listado**: un esqueleto de 6 tarjetas grises del mismo tamaño que las reales, que anuncia «Cargando productos…» a los lectores de pantalla. Una franja de luz suave recorre cada tarjeta de izquierda a derecha (shimmer), salvo si el sistema pide reducir el movimiento (`prefers-reduced-motion`). Va en un `Suspense` alrededor de los resultados, no en un `loading.tsx`: ese archivo envolvería la página entera y, como cada búsqueda cambia `?q=`, el buscador desaparecería mientras se escribe. Mientras carga una búsqueda se siguen viendo los resultados anteriores. Sin JavaScript, la página puede quedarse en el esqueleto (ver «La búsqueda se filtra en el servidor»).
 - **Carga del detalle**: no tiene. Las páginas se generan en el build y los enlaces las precargan enteras, así que se abren al momento. Además, un `loading.tsx` empezaría a enviar la página con estado 200 antes de saber si el producto existe, y un id que no existe dejaría de devolver 404.
 - **Error**: `app/error.tsx` sirve para el listado y para el detalle. Dice que no se ha podido cargar la página y ofrece «Reintentar», que vuelve a pedir los datos. El header se mantiene.
 - **404**: `app/not-found.tsx` sirve para los productos que no existen y para cualquier dirección que no sea una página, con un enlace a todos los productos. Devuelve el estado 404.
@@ -59,3 +61,11 @@ Lo que ya cumplía la web: las zonas de la página (`header`, `main`, la búsque
 - **El borde del buscador, como en el diseño**: `#bbbbbb` sobre blanco da 1,92:1, por debajo del 3:1 que pide WCAG para el borde de un campo. Lo mantenemos como en el diseño. Con Neutral/600 llegaría a 3,27:1.
 - **Los nombres científicos, sin `lang="la"`**: WCAG no lo pide para términos técnicos, y casi ningún lector de pantalla tiene voz en latín.
 - **Sin enlace para saltar al contenido**: antes del contenido solo está el logo, una sola parada del teclado.
+
+## Tests end-to-end contra la API real
+
+Los tests de `e2e/` usan la API real. Es el servidor el que llama a la API, así que Playwright no puede simular sus respuestas desde el navegador; para eso haría falta montar una API falsa. A cambio, si la API se cae, estos tests fallan aunque la web esté bien.
+
+Para que no se rompan si cambia el catálogo, los tests no fijan nombres de productos: los leen de la propia página. Por ejemplo, buscan con el nombre de la primera tarjeta. Los únicos textos fijos son los de la interfaz.
+
+Se ejecutan en Chromium con dos tamaños, escritorio y móvil, y pasan axe (`@axe-core/playwright`) por el listado, la búsqueda sin resultados, el detalle y el 404, con las reglas WCAG 2.2 A y AA. axe no sustituye el repaso manual de «Accesibilidad»: por ejemplo, no mide el contraste de los bordes.
