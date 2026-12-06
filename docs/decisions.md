@@ -10,6 +10,12 @@ La API devuelve la altura de cada producto (`heightInCm`), pero los diseños del
 
 La API llama «Elecho» al helecho (_Pteridium Aquilinum_), y el diseño del listado lo escribe «Helecho». Mostramos los datos tal como vienen, sin corregirlos en la web. Por eso una búsqueda de «helecho» no lo encuentra, y sí «elecho» o «pteridium».
 
+## Los productos no válidos de la API se descartan
+
+El adaptador de la API comprueba cada producto antes de dárselo a la web (`parseProduct`). Si un producto del listado no es válido, por ejemplo porque le falta el precio, lo descarta y lo apunta en el log del servidor, para que un producto mal formado no tumbe el catálogo entero. En el detalle no hay nada que mostrar sin el producto, así que uno no válido muestra la página de error.
+
+Se comprueban todos los campos del modelo, también la altura, aunque no se muestra. Por eso un producto sin altura también desaparecería del listado.
+
 ## Precios con el formato del diseño
 
 Los diseños muestran los precios como «€4.95», no con el formato español «4,95 €». `formatPrice` sigue el diseño.
@@ -69,3 +75,11 @@ Los tests de `e2e/` usan la API real. Es el servidor el que llama a la API, así
 Para que no se rompan si cambia el catálogo, los tests no fijan nombres de productos: los leen de la propia página. Por ejemplo, buscan con el nombre de la primera tarjeta. Los únicos textos fijos son los de la interfaz.
 
 Se ejecutan en Chromium con dos tamaños, escritorio y móvil, y pasan axe (`@axe-core/playwright`) por el listado, la búsqueda sin resultados, el detalle y el 404, con las reglas WCAG 2.2 A y AA. axe no sustituye el repaso manual de «Accesibilidad»: por ejemplo, no mide el contraste de los bordes.
+
+## El certificado caducado de la API
+
+El certificado HTTPS de la API caducó el 2 de abril de 2026, y desde entonces Node rechaza las llamadas del servidor a la API con `CERT_HAS_EXPIRED`. Mientras no lo renuevan, la variable `NODE_TLS_REJECT_UNAUTHORIZED=0` desactiva la verificación de certificados.
+
+El riesgo es que la desactiva en todas las conexiones HTTPS del servidor, no solo en las de la API: por ejemplo, también en la descarga de las fuentes de Google durante el build. Lo aceptamos porque es temporal, y la variable está solo donde hace falta: en `.env.local`, en Vercel y, en el CI, solo en los pasos que llaman a la API (el build y los tests end-to-end), no en `npm ci` ni en la descarga de Chromium.
+
+Hay que quitarla de los tres sitios en cuanto se renueve el certificado.

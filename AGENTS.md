@@ -125,6 +125,7 @@ src/
 
 - `npm run dev`
 - `npm run build`
+- `npm run start`: arranca la app compilada con `npm run build`.
 - `npm run lint`
 - `npm run typecheck`: comprueba los tipos de TypeScript (lo usa el CI).
 - `npm run format`: formatea el código con Prettier.
