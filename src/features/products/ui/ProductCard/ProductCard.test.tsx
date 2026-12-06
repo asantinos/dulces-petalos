@@ -60,4 +60,16 @@ describe('ProductCard', () => {
 
     expect(container.querySelector('img')).toHaveAttribute('loading', 'eager');
   });
+
+  it("doesn't ask the browser to load the image before others by default", () => {
+    const { container } = render(<ProductCard product={orchid} />);
+
+    expect(container.querySelector('img')).not.toHaveAttribute('fetchpriority');
+  });
+
+  it('asks the browser to load the image before others when asked', () => {
+    const { container } = render(<ProductCard product={orchid} eager highPriority />);
+
+    expect(container.querySelector('img')).toHaveAttribute('fetchpriority', 'high');
+  });
 });

@@ -13,7 +13,13 @@ export function ProductGrid({ products }: { products: Product[] }) {
     <ul role="list" className={styles['product-grid']}>
       {products.map((product, index) => (
         <li key={product.id}>
-          <ProductCard product={product} eager={index < FIRST_ROW} />
+          <ProductCard
+            product={product}
+            eager={index < FIRST_ROW}
+            // On mobile, the first image is the largest element when the page loads (its LCP), so
+            // the browser asks for it first.
+            highPriority={index === 0}
+          />
         </li>
       ))}
     </ul>

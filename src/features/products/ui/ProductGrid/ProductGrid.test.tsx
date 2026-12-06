@@ -54,4 +54,16 @@ describe('ProductGrid', () => {
       'lazy',
     ]);
   });
+
+  it('asks the browser to load the image of the first product before the others', () => {
+    const { container } = render(<ProductGrid products={products} />);
+
+    const images = Array.from(container.querySelectorAll('img'));
+    expect(images.map((image) => image.getAttribute('fetchpriority'))).toEqual([
+      'high',
+      null,
+      null,
+      null,
+    ]);
+  });
 });

@@ -13,10 +13,12 @@ interface ProductCardProps {
   product: Product;
   /** Loads the image right away, for the cards that are visible when the page loads. */
   eager?: boolean;
+  /** Asks the browser to load the image before the others. */
+  highPriority?: boolean;
 }
 
 /** A product of the list. The whole card links to its detail. */
-export function ProductCard({ product, eager = false }: ProductCardProps) {
+export function ProductCard({ product, eager = false, highPriority = false }: ProductCardProps) {
   return (
     <article className={styles['product-card']}>
       <h2 className={styles['product-card__name']}>
@@ -33,6 +35,7 @@ export function ProductCard({ product, eager = false }: ProductCardProps) {
           fill
           sizes={IMAGE_SIZES}
           loading={eager ? 'eager' : 'lazy'}
+          fetchPriority={highPriority ? 'high' : undefined}
           className={styles['product-card__image']}
         />
         <p className={styles['product-card__price']}>{formatPrice(product.price)}</p>
