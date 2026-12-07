@@ -1,0 +1,3 @@
+# LF in every checkout. Git for Windows converts text files to CRLF by default, and then
+# npm run format:check fails, because Prettier expects LF.
+* text=auto eol=lf

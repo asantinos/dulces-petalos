@@ -39,4 +39,4 @@ Orden de trabajo del proyecto. El alcance y las reglas están en [AGENTS.md](../
 - [x] 21. Repaso de accesibilidad
 - [x] 22. Test end-to-end
 - [x] 23. README y `docs/decisions.md`
-- [ ] 24. Revisión final
+- [x] 24. Revisión final
