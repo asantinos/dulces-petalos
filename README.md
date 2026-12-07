@@ -105,9 +105,7 @@ PageSpeed Insights del listado en producción, el 6 de diciembre de 2026:
 - **Una API falsa para los tests end-to-end**, para probar los errores y la carga sin depender de que la API real responda.
 - **Tests end-to-end en Firefox y Safari**: ahora solo usan Chromium, y Playwright también tiene Firefox y WebKit.
 - **Tests visuales contra los diseños**, con las capturas de Playwright, para detectar cambios de maquetación.
-- **Validar solo lo que se muestra**: un producto sin altura desaparecería del listado, aunque la altura no sale en la interfaz.
 - **El contraste del borde del buscador**: proponer al diseño Neutral/600, que llega a 3,27:1.
-- **Datos de usuarios reales**: PageSpeed no tiene datos de campo de la web. Con Vercel Speed Insights se medirían las Core Web Vitals de las visitas reales.
 - **Publicar en producción solo si pasa el CI**: ahora Vercel publica cada push a `main` aunque fallen los tests. Con las Deployment Checks de Vercel, esperaría a los dos trabajos del CI antes de asignar el dominio de producción (ver [decisiones](docs/decisions.md)).
 
 ## Cómo he trabajado con la IA
@@ -118,7 +116,7 @@ He desarrollado el proyecto con **Claude Code** como agente, con este método:
 - **Un plan por pasos**, en [docs/plan.md](docs/plan.md). En cada paso, el agente me presentaba su plan y yo lo revisaba antes de que lo ejecutara.
 - **[docs/decisions.md](docs/decisions.md)** para las decisiones que no se deducen del código, apuntadas en el paso en que se tomaban.
 - **Tests primero** en la lógica: el test, comprobar que falla y después la implementación.
-- **Un commit por paso, como norma**, con Conventional Commits y Claude como coautor.
+- **Un commit por paso, como norma**, con Conventional Commits.
 
 Algunos ejemplos de cuándo lo corregí:
 
