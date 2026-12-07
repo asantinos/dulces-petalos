@@ -108,6 +108,7 @@ PageSpeed Insights del listado en producción, el 6 de diciembre de 2026:
 - **Validar solo lo que se muestra**: un producto sin altura desaparecería del listado, aunque la altura no sale en la interfaz.
 - **El contraste del borde del buscador**: proponer al diseño Neutral/600, que llega a 3,27:1.
 - **Datos de usuarios reales**: PageSpeed no tiene datos de campo de la web. Con Vercel Speed Insights se medirían las Core Web Vitals de las visitas reales.
+- **Publicar en producción solo si pasa el CI**: ahora Vercel publica cada push a `main` aunque fallen los tests. Con las Deployment Checks de Vercel, esperaría a los dos trabajos del CI antes de asignar el dominio de producción (ver [decisiones](docs/decisions.md)).
 
 ## Cómo he trabajado con la IA
 

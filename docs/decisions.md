@@ -83,3 +83,9 @@ El certificado HTTPS de la API caducó el 2 de abril de 2026, y desde entonces N
 El riesgo es que la desactiva en todas las conexiones HTTPS del servidor, no solo en las de la API: por ejemplo, también en la descarga de las fuentes de Google durante el build. Lo aceptamos porque es temporal, y la variable está solo donde hace falta: en `.env.local`, en Vercel y, en el CI, solo en los pasos que llaman a la API (el build y los tests end-to-end), no en `npm ci` ni en la descarga de Chromium.
 
 Hay que quitarla de los tres sitios en cuanto se renueve el certificado.
+
+## Vercel publica aunque falle el CI
+
+Vercel está conectado al repositorio y publica en producción cada push a `main` por su cuenta, sin esperar al CI de GitHub Actions. Si un push rompe los tests, esa versión llega igualmente a producción. Lo mejoraría haciendo que solo publique si el CI pasa.
+
+Cómo se haría: en Vercel, Settings → Build and Deployment → Deployment Checks, se añaden como obligatorios los dos trabajos del CI, y Vercel crea cada despliegue de producción pero no le asigna el dominio hasta que pasen.
